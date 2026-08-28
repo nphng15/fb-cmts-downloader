@@ -37,9 +37,9 @@
 
   const CONFIG = {
     OBSIDIAN_URL: 'https://127.0.0.1:27124',
-    OBSIDIAN_KEY: 'YOUR_OBSIDIAN_API_KEY',
+    OBSIDIAN_KEY: '9ea83183252b0da45a64db7b731c7420f44a6cf5aa43761e50ffe4e2bd8e8d72',
 
-    IMAGE_FOLDER: 'Assets/Facebook/Images',
+    IMAGE_FOLDER: '01_Assets/Facebook/Images',
 
     IMAGE_CONCURRENCY: 3,
 
@@ -2076,6 +2076,37 @@
     box.id =
       'fb-obsidian-ui';
 
+    const closeButton =
+          document.createElement('button');
+
+      closeButton.textContent = '×';
+
+      Object.assign(
+          closeButton.style,
+          {
+              position: 'absolute',
+              top: '-10px',
+              right: '-10px',
+              width: '24px',
+              height: '24px',
+              padding: '0',
+              border: '0',
+              borderRadius: '50%',
+              cursor: 'pointer',
+              fontSize: '18px',
+              lineHeight: '24px',
+              fontWeight: '700',
+              background: '#333',
+              color: '#fff',
+              boxShadow:
+              '0 2px 6px rgba(0,0,0,.35)'
+          }
+      );
+
+      closeButton.onclick = () => {
+          box.remove();
+      };
+
     Object.assign(
       box.style,
       {
@@ -2180,9 +2211,10 @@
       };
 
     box.append(
-      statusEl,
-      runButton,
-      copyButton
+        closeButton,
+        statusEl,
+        runButton,
+        copyButton
     );
 
     document.body.appendChild(
